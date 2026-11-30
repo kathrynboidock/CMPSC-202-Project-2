@@ -116,6 +116,7 @@ def eldritchBookStacking(E):
 ### Step-by-Step Walkthrough
 
 ## Correctness Analysis
+Baseline Correctness: The baseline algorithm's rule is to generate every possible subsequence of books while keeping their original order, then check each subsequence to find the longest one where the Eldritch energies are strictly increasing. This baseline is a bad, long form algorithm in terms of running time for this problem but it always works guaranteed because instead of trying to guess which books belong in the final stack, the algorithm considers every possible combination of books without changing their original order. It then eliminates any stack where a book's energy is equal to or greater than the next book's energy. Since every possible and valid arrangement is checked, the algorithm is guaranteed to find the longest possible stack of books with strictly increasing Eldritch energies. 
 
 ## Complexity Analysis
 
