@@ -2,7 +2,6 @@
 
 This document outlines the problem formulation, baseline solution, and proposed algorithmic strategy for the Eldritch Book Stacking problem. The goal is to find the tallest possible stack of tomes in order from low to high Elderich Endergy.
 
-
 ## Problem Formulation
 
 The objective of the Eldritch Book Stacking problem is to efficienly stack a series of tomes on a lectern. We are told that the tomes must be stacked in order of low to high Eldritch Energy that is radiating off each tome, while also keeping the tomes in their original left to right order. Our goal is to design an algorithm that identifies the tallest possible stack of tomes while following the constraints of radiating Eldritch Energy and relitive order of the tomes.
@@ -116,11 +115,7 @@ def eldritchBookStacking(E):
 
 ### Step-by-Step Walkthrough
 
-
-
 ## Correctness Analysis
-
-
 
 ## Complexity Analysis
 
@@ -158,6 +153,16 @@ A dash indicates that the baseline was not measured at that input size.
 
 ![Benchmark results](../assets/benchmark_results.png)
 
-
-
 **The Real-World Impact:** The impracticallity that leads the baseline to only be able to do up to 10 books could potentially occur to an algoritim in the real-world as well. If a certain dataset you need to work with requires larger numbers to get accurate information, an algorithm with a restriced input size can significantly impact your ability to compute with your dataset.
+
+## Test Suite
+
+1. Standard sequence of increasing energies: Tested the input of available books from a random, mixed sequence of energy to the input [2, 5, 3, 8, 6]. The output changes to a maximum height of 3, with the selected books being [2, 5, 8] which simply ensures that the algorithm is selecting the correct books in increasing order of energy of which are available.
+
+2. Input of an empty sequence/no books available: Tested in case the input was changed to an empty sequence [], which makes the output result in a maximum height 0 and the selected books stays as [], verifying that the base case works being 0 books available.
+
+3. Standard sequence of decreasing energies: Tested the input of energies as [9, 7, 5, 3, 1], which makes output change to a maximum height of 1, and it selected the single book with the highest energy being [9] as it can't go to lower energies coming after that.
+
+4. Multiple of the same energies available: Tested the input as [4, 4, 4, 4]. Since the books next to each other must be of strictly increasing energy, the output stays at a maximum height of 1, with the one selected book being any of the available since they are all the same at a value of [4].
+
+5. Negative energies or completely unsorted: Tested the input as [-5, -2, -8, 0, -1] which includes negative values to see how they would be handled. The output results as a maximum height of 3, with the selected books for that height being [-5, -2, 0], meaning it handles negative numbers correctly and still selects the correct books in increasing order of energy with higher negative values (ex. -5) being treated as lower energy than lower negative values (ex. -2).
