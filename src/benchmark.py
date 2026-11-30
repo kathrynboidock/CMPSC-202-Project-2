@@ -41,7 +41,10 @@ def benchmark_algo_multi(algo, test_cases, repeat=1):
 def run_benchmarks():
     """Run benchmarks for both the baseline and dynamic programming algorithms."""
     # Define the input sizes and maximum energy value for the test cases
-    input_sizes = [5, 7, 8, 9, 10, 50, 100, 500, 1000, 5000, 10000, 20000, 30000, 40000, 50000]
+    # large scale inputs:
+    # input_sizes = [5, 10, 15, 25, 50, 100, 500, 1000]
+    # smaller scale inputs:
+    input_sizes = [5, 10, 15, 25]
     max_energy = 100
 
     # Seed the random number generator for reproducibility and generate test cases
@@ -49,7 +52,7 @@ def run_benchmarks():
     test_cases = [generate_test_data(size, max_energy) for size in input_sizes]
 
     # The brute-force baseline is Theta(n * 2^n), so benchmark it only at practical sizes.
-    baseline_test_cases = [case for case in test_cases if len(case) <= 10]
+    baseline_test_cases = [case for case in test_cases if len(case) <= 25]
 
     # Benchmark the baseline algorithm
     print("Running Baseline algorithm...")
@@ -57,6 +60,7 @@ def run_benchmarks():
         baselineEldritchBookStacking, baseline_test_cases, repeat=5
     )
 
+    
     # Benchmark the dynamic programming algorithm
     print("Running Dynamic Programming algorithm...")
     dynamic_times = benchmark_algo_multi(
