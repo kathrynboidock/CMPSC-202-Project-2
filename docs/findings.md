@@ -129,29 +129,37 @@ For the dynamic-programming approach, the nested loops make $\sum_{i=0}^{n-1} i 
 
 ### Results
 
-`benchmark.py` generates an array of random integer file sizes from 1 through 100 (`L = 100`) for each configured number of files. The benchmark varies the number of files from 10 to 50,000 and runs both algorithms five times on the same generated array at each applicable input size. Execution time is measured with `perf_counter()` only for the ordering algorithm calls; input generation and CSV writing occur outside the timed section. These measurements represent algorithm runtime rather than the time required to process actual files.
+`benchmark.py` generates an array of random Eldritch energy sizes from 1 through 100 (`L = 100`) for each configured number of books. The benchmark varies the number of books from 5 to 25 (small scale) and from 5 to 1000 (large scale), and runs both algorithms five times on the same generated array at each applicable input book size. Execution time is measured with `perf_counter()` only for the ordering algorithm calls; input generation and CSV writing occur outside the timed section. These measurements represent algorithm runtime rather than the time required to process actual files.
 
-The baseline is restricted to 10 files because its factorial runtime makes larger inputs impractical. Since 10 is the smallest benchmark input size, the recorded results contain one baseline size. The baseline and dynamic programming algorithm are evaluated using the same 10-file array.
+The baseline is restricted to 25 files because its factorial runtime makes larger inputs impractical. Since 25 is the largest benchmark input size, the recorded small scale results contain the same number of runs per size for both the baseline and proposed algorithms. For large scale, the baseline contains only four inputs. The baseline and dynamic programming algorithm are evaluated using the same random Eldritch energy size array.
 
-The table below reports the arithmetic mean of the five recorded runtimes in [`empirical_results.csv`](../assets/empirical_results.csv):
+The tables below reports the arithmetic mean of the recorded runtimes in [`empirical_results_small_scale.csv`](../assets/empirical_results_small_scale.csv) and [`empirical_results_large_scale.csv`](../assets/empirical_results_large_scale.csv). The small scale table is first, and the large scale table is second:
 
 | Number of files (n) | Baseline mean time (seconds) | Dynamic mean time (seconds) |
 | ------------------: | ---------------------------: | ------------------------: |
-|                  10 |                  1.838299767 |               0.000003142 |
-|                  50 |                           -- |               0.000003142 |
-|                 100 |                           -- |               0.000003142 |
-|                 500 |                           -- |               0.000003142 |
-|               1,000 |                           -- |               0.000003142 |
-|               5,000 |                           -- |               0.000003142 |
-|              10,000 |                           -- |               0.000003142 |
-|              20,000 |                           -- |               0.000003142 |
-|              30,000 |                           -- |               0.000003142 |
-|              40,000 |                           -- |               0.000003142 |
-|              50,000 |                           -- |               0.000003142 |
+|                   5 |            2.030000105151E-5 |         7.960000220919E-6 |
+|                  10 |          0.00064004000087152 |        6.5599990193732E-6 |
+|                  15 |            0.034404280000308 |        1.1359999189153E-5 |
+|                  25 |                  55.23636196 |         2.126000035787E-5 |
 
-A dash indicates that the baseline was not measured at that input size.
+| Number of files (n) | Baseline mean time (seconds) | Dynamic mean time (seconds) |
+| ------------------: | ---------------------------: | ------------------------: |
+|                   5 |           2.0100000983803E-5 |        _ |
+|                  10 |          0.00038828000033391 |        _ |
+|                  15 |            0.037086379999528 |        _ |
+|                  25 |                  87.21626024 |        _ |
+|                  50 |                           -- |        _ |
+|                 100 |                           -- |        _ |
+|                 500 |                           -- |        _ |
+|               1,000 |                           -- |        _ |
 
-![Benchmark results](../assets/benchmark_results.png)
+A dash (ie, --) indicates that the baseline was not measured at that input book size.
+
+![Small Scale Benchmark Results](../assets/benchmark_results_small_scale.png)
+
+![Large Scale Benchmark Results](../assets/benchmark_results_large_scale.png)
+
+
 
 **The Real-World Impact:** The impracticallity that leads the baseline to only be able to do up to 10 books could potentially occur to an algoritim in the real-world as well. If a certain dataset you need to work with requires larger numbers to get accurate information, an algorithm with a restriced input size can significantly impact your ability to compute with your dataset.
 
