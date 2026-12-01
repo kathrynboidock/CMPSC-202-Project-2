@@ -116,6 +116,7 @@ def eldritchBookStacking(E):
 ### Step-by-Step Walkthrough
 
 ## Correctness Analysis
+Baseline Correctness: The baseline algorithm's rule is to generate every possible subsequence of books while keeping their original order, then check each subsequence to find the longest one where the Eldritch energies are strictly increasing. This baseline is a bad, long form algorithm in terms of running time for this problem but it always works guaranteed because instead of trying to guess which books belong in the final stack, the algorithm considers every possible combination of books without changing their original order. It then eliminates any stack where a book's energy is equal to or greater than the next book's energy. Since every possible and valid arrangement is checked, the algorithm is guaranteed to find the longest possible stack of books with strictly increasing Eldritch energies. 
 
 ## Complexity Analysis
 
@@ -125,15 +126,15 @@ For the brute-force baseline, the algorithm generates and checks all $2^n$ subse
 
 For the dynamic-programming approach, the nested loops make $\sum_{i=0}^{n-1} i = n(n-1)/2$ comparisons, so the running time is $\Theta(n^2)$. Initialization, finding the maximum, and reconstructing the stack each take $O(n)$ time and do not change this bound. The `dp` and `previous` arrays, along with the reconstructed stack, require $\Theta(n)$ space.
 
-## Empirical Evaluation
+### Empirical Evaluation
 
-### Results
+## Results
 
 `benchmark.py` generates an array of random Eldritch energy sizes from 1 through 100 (`L = 100`) for each configured number of books. The benchmark varies the number of books from 5 to 25 (small scale) and from 5 to 1000 (large scale), and runs both algorithms five times on the same generated array at each applicable input book size. Execution time is measured with `perf_counter()` only for the ordering algorithm calls; input generation and CSV writing occur outside the timed section. These measurements represent algorithm runtime rather than the time required to process actual files.
 
 The baseline is restricted to 25 files because its factorial runtime makes larger inputs impractical. Since 25 is the largest benchmark input size, the recorded small scale results contain the same number of runs per size for both the baseline and proposed algorithms. For large scale, the baseline contains only four inputs. The baseline and dynamic programming algorithm are evaluated using the same random Eldritch energy size array.
 
-The tables below reports the arithmetic mean of the recorded runtimes in [`empirical_results_small_scale.csv`](../assets/empirical_results_small_scale.csv) and [`empirical_results_large_scale.csv`](../assets/empirical_results_large_scale.csv). The small scale table is first, and the large scale table is second:
+The tables below reports the arithmetic mean of the recorded runtimes in [`empirical_results_small_scale.csv`](../assets/empirical_results_small_scale.csv) and [`empirical_results_large_scale.csv`](../assets/empirical_results_large_scale.csv). The small scale table is first, and the large scale table is second. A dash (ie, --) indicates that the baseline was not measured at that input book size.
 
 | Number of files (n) | Baseline mean time (seconds) | Dynamic mean time (seconds) |
 | ------------------: | ---------------------------: | ------------------------: |
@@ -142,24 +143,24 @@ The tables below reports the arithmetic mean of the recorded runtimes in [`empir
 |                  15 |            0.034404280000308 |        1.1359999189153E-5 |
 |                  25 |                  55.23636196 |         2.126000035787E-5 |
 
+![Small Scale Benchmark Results](../assets/benchmark_results_small_scale.png)
+
 | Number of files (n) | Baseline mean time (seconds) | Dynamic mean time (seconds) |
 | ------------------: | ---------------------------: | ------------------------: |
-|                   5 |           2.0100000983803E-5 |        _ |
-|                  10 |          0.00038828000033391 |        _ |
-|                  15 |            0.037086379999528 |        _ |
-|                  25 |                  87.21626024 |        _ |
-|                  50 |                           -- |        _ |
-|                 100 |                           -- |        _ |
-|                 500 |                           -- |        _ |
-|               1,000 |                           -- |        _ |
-
-A dash (ie, --) indicates that the baseline was not measured at that input book size.
-
-![Small Scale Benchmark Results](../assets/benchmark_results_small_scale.png)
+|                   5 |           2.0100000983803E-5 |       0.00018878000046243 |
+|                  10 |          0.00038828000033391 |          5.81999993301E-6 |
+|                  15 |            0.037086379999528 |        1.2780000542989E-5 |
+|                  25 |                  87.21626024 |        2.4000000121305E-5 |
+|                  50 |                           -- |       0.00012971999894944 |
+|                 100 |                           -- |       0.00037980000124662 |
+|                 500 |                           -- |        0.0087750800004869 |
+|               1,000 |                           -- |          0.02800425999958 |
 
 ![Large Scale Benchmark Results](../assets/benchmark_results_large_scale.png)
 
-
+The empirical data aligns with our theoretical complexity analysis:
+- Baseline Quadratic Scaling: The baseline algorithm theoretically scales at O(n2) due to repeatedly scanning the remaining list for the largest element.
+- Proposed Algorithm Efficiency: The proposed algorithm scales at O(nlogn), constrained almost entirely by Python's built-in sorting algorithm. Sorting the 50,000 elements and performing the O(n) two-pointer traversal takes just 0.0135 seconds. At n=50,000, the proposed algorithm is several orders of magnitude faster than the baseline. In particular, the proposed algorithm is approximately 2,900 times faster, illustrating that optimizing data organization (sorting) before processing drastically outperforms naive continuous searching.
 
 **The Real-World Impact:** The impracticallity that leads the baseline to only be able to do up to 10 books could potentially occur to an algoritim in the real-world as well. If a certain dataset you need to work with requires larger numbers to get accurate information, an algorithm with a restriced input size can significantly impact your ability to compute with your dataset.
 
