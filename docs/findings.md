@@ -158,9 +158,7 @@ The tables below reports the arithmetic mean of the recorded runtimes in [`empir
 
 ![Large Scale Benchmark Results](../assets/benchmark_results_large_scale.png)
 
-The empirical data aligns with our theoretical complexity analysis:
-- Baseline Quadratic Scaling: The baseline algorithm theoretically scales at O(n2) due to repeatedly scanning the remaining list for the largest element.
-- Proposed Algorithm Efficiency: The proposed algorithm scales at O(nlogn), constrained almost entirely by Python's built-in sorting algorithm. Sorting the 50,000 elements and performing the O(n) two-pointer traversal takes just 0.0135 seconds. At n=50,000, the proposed algorithm is several orders of magnitude faster than the baseline. In particular, the proposed algorithm is approximately 2,900 times faster, illustrating that optimizing data organization (sorting) before processing drastically outperforms naive continuous searching.
+The empirical results are broadly consistent with the complexity analysis above. The brute-force baseline has \(\Theta(n2^n)\) running time because it generates and checks every subsequence, while the proposed dynamic-programming algorithm has \(\Theta(n^2)\) running time due to its nested loops. The measurements show the baseline becoming impractical as input book size grows; stopping at an input size of 25 books. The dynamic-programming algorithm was measured through 1,000 books, taking about 0.028 seconds at that size. Small-input timings vary, so they should be interpreted cautiously, but the results demonstrate the practical advantage of the proposed algorithm over the exponential-time baseline for larger inputs.
 
 **The Real-World Impact:** The impracticallity that leads the baseline to only be able to do up to 10 books could potentially occur to an algoritim in the real-world as well. If a certain dataset you need to work with requires larger numbers to get accurate information, an algorithm with a restriced input size can significantly impact your ability to compute with your dataset.
 
